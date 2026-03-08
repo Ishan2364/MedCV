@@ -1,0 +1,82 @@
+{
+  "clinical_guidelines": {
+    "agent_target": "Wound Care",
+    "clinical_focus": "Acute Wounds, Thermal Burns, Diabetic Foot Ulcers, and Chronic Tissue Necrosis",
+    
+    "cv_thresholds": {
+      "critical_necrosis_black_pct": 50.0,
+      "infection_slough_yellow_pct": 40.0,
+      "healthy_granulation_red_pct": 80.0,
+      "erythema_halo_spread_px": 12000
+    },
+
+    "clinical_overview": "Wound care management focuses on the assessment, preparation, and healing of acute and chronic tissue deficits. The primary objective of this agent is to utilize Computer Vision (CV) tissue quantization (the RYB color model) and geometric spread to determine the immediate need for surgical debridement, infection control, or moisture-retentive protection.",
+
+    "cv_metric_mapping_ryb": {
+      "black_tissue_necrosis": "Black > 50%. Represents eschar, desiccated tissue, and deep necrosis. Acts as a physical barrier to healing and a breeding ground for bacteria. Requires immediate aggressive intervention.",
+      "yellow_tissue_slough": "Yellow > 40%. Represents fibrinous slough, purulent exudate, and high bioburden/infection risk. Requires cleansing, antimicrobial application, and exudate management.",
+      "red_tissue_granulation": "Red > 80%. Represents healthy, highly vascularized granulation tissue (angiogenesis). Extremely fragile. Requires protection and a moist healing environment."
+    },
+
+    "necrotic_tissue_management_black": {
+      "description": "Thick, leathery, devitalized tissue (eschar) that impairs cellular migration and promotes sepsis.",
+      "treatment_protocol": {
+        "first_line_surgical": "Sharp surgical debridement using scalpel or curette to remove devitalized tissue until pinpoint bleeding (viable tissue) is reached.",
+        "enzymatic_debridement": "If surgery is contraindicated (e.g., severe coagulopathy), apply Collagenase ointment daily to chemically break down the collagen holding the eschar to the wound bed.",
+        "autolytic_debridement": "For minimal necrosis, apply hydrogels and transparent films to allow the body's own enzymes to liquefy the eschar (slowest method)."
+      },
+      "special_exception": "Stable, dry, intact eschar on the heel in a patient with severe arterial insufficiency (ischemia) should NOT be debrided. Keep dry and paint with povidone-iodine to prevent infection."
+    },
+
+    "slough_and_infection_management_yellow": {
+      "description": "Viscous, stringy, yellow/tan tissue comprised of dead leukocytes, fibrin, and high bacterial loads.",
+      "treatment_protocol": {
+        "cleansing": "Irrigate with sterile normal saline (0.9% NaCl) or polyhexamethylene biguanide (PHMB) cleansers using 4-15 psi of pressure.",
+        "antimicrobial_dressings": "Apply topical broad-spectrum antimicrobials. Cadexomer iodine, silver-impregnated dressings (e.g., Silver Sulfadiazine for burns), or medical-grade honey (Medihoney).",
+        "exudate_management": "Sloughy wounds are highly exudative. Use highly absorptive dressings such as Calcium Alginates or Hydrofiber dressings to prevent periwound maceration."
+      },
+      "systemic_infection_signs": "If CV metrics show a rapidly expanding erythema halo (Erythema Area > 12000px) accompanied by warmth and purulence, suspect clinical cellulitis or sepsis. Escalate to systemic oral/IV antibiotics immediately."
+    },
+
+    "granulation_and_epithelialization_red": {
+      "description": "Beefy red, bumpy, moist tissue. This is the optimal state of a healing wound bed.",
+      "treatment_protocol": {
+        "protection": "Minimize dressing changes to avoid thermal drop and trauma to new capillary beds.",
+        "moisture_balance": "Maintain a moist wound environment. Apply Hydrocolloids, foam dressings, or semi-permeable film dressings.",
+        "epithelial_advancement": "Ensure the wound edges are not rolled (epibole). If wound edges stall, consider silver nitrate cautery to restart the acute inflammatory phase."
+      }
+    },
+
+    "thermal_and_chemical_burn_guidelines": {
+      "description": "Tissue damage caused by heat, chemicals, electricity, or radiation. Classified by depth of injury.",
+      "classifications": [
+        "Superficial (1st Degree): Epidermis only. Erythema, pain, no blisters. Treat with cooling and emollients.",
+        "Partial-Thickness (2nd Degree): Epidermis and part of dermis. Blistering, severe pain, weeping. Treat with Silver Sulfadiazine or Mafenide Acetate; non-adherent dressings.",
+        "Full-Thickness (3rd Degree): Extends through entire dermis into subcutaneous fat. White, leathery, insensate (painless). Requires surgical excision and split-thickness skin grafting (STSG)."
+      ],
+      "triage_rule": "Major burns (e.g., covering >10% Total Body Surface Area, involving face/hands/genitals, or circumferential burns) require immediate transfer to a verified Burn Center."
+    },
+
+    "diabetic_foot_ulcer_dfu_protocols": {
+      "description": "Ulcerations on the lower extremities in diabetic patients, driven by peripheral neuropathy, structural deformity, and peripheral arterial disease (PAD).",
+      "offloading": "The single most critical intervention is mechanical offloading. Recommend Total Contact Cast (TCC) or controlled ankle motion (CAM) walker.",
+      "assessment": "Probe to bone. If bone is palpable, there is an 89% Positive Predictive Value for underlying osteomyelitis. Requires MRI and surgical consult."
+    },
+
+    "absolute_contraindications": [
+      "NEVER use wet-to-dry gauze dressings on granulating (Red) wounds. Tearing off dry gauze rips away newly formed capillaries and sets healing back by days.",
+      "NEVER use aggressive sharp debridement on a wound with poor vascular supply (e.g., ABI < 0.5) without consulting a vascular surgeon first.",
+      "NEVER apply occlusive dressings (like Hydrocolloids or films) to an actively infected wound or deep puncture wound, as it promotes anaerobic bacterial growth."
+    ],
+
+    "emergency_triggers": {
+      "cv_condition": "Black Necrosis > 50% OR Erythema Area > 12000px OR Deep Burn on Face/Joints",
+      "action_plan": [
+        "Immediate referral to the Emergency Department or specialized Wound/Burn Center.",
+        "Do not attempt autolytic or enzymatic debridement; sharp surgical intervention is required to prevent sepsis.",
+        "Keep the wound covered with a sterile, dry, non-adherent dressing during transport.",
+        "Monitor patient for systemic signs of infection (fever, tachycardia, hypotension)."
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+opencv-python
+ultralytics
+google-genai
+pillow
+langgraph
+langchain-core
+python-dotenv
+firebase-admin
+langchain_google_genai
+fastapi
+uvicorn
+python-multipart

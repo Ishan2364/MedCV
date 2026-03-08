@@ -1,0 +1,69 @@
+{
+  "clinical_guidelines": {
+    "agent_target": "Pathology",
+    "clinical_focus": "Inflammatory Dermatosis, Autoimmune Skin Conditions, and Cutaneous Infections",
+    
+    "cv_thresholds": {
+      "critical_erythema_area_px": 15000,
+      "plaque_scaling_density_pct": 60.0,
+      "border_demarcation_sharpness": 0.8,
+      "annular_ring_detection": true
+    },
+
+    "clinical_overview": "Cutaneous pathology focuses on diagnosing and managing inflammatory, autoimmune, and infectious skin conditions. The primary objective of this agent is to synthesize Computer Vision (CV) metrics—specifically erythema spread, scale density, and border demarcation—to differentiate between phenotypically similar rashes and recommend appropriate pharmacological interventions.",
+
+    "cv_metric_mapping_morphology": {
+      "sharp_demarcation_with_scale": "Border Sharpness > 0.8 AND Scaling Density > 60%. Highly indicative of Psoriasis (plaque type). The sharp edges separate diseased from healthy tissue clearly.",
+      "poor_demarcation_with_excoriation": "Border Sharpness < 0.4 AND diffuse erythema. Highly indicative of Atopic Dermatitis (Eczema) or Contact Dermatitis. The rash blends into the surrounding skin.",
+      "expanding_erythema_halo": "Erythema Area rapidly expanding > 15000px without scaling. High suspicion for Cellulitis (bacterial infection) or severe allergic reaction (Anaphylaxis/Urticaria).",
+      "annular_erythema_with_central_clearing": "Ring-shaped border detection. Indicative of Tinea Corporis (fungal/Ringworm) or Erythema Migrans (Lyme disease)."
+    },
+
+    "psoriasis_management_guidelines": {
+      "description": "A chronic, immune-mediated disease characterized by hyperproliferation of keratinocytes. Presents as sharply demarcated, erythematous plaques covered with silvery-white scale. Often occurs on extensor surfaces (elbows, knees) and scalp.",
+      "pathophysiology": "Driven by the TNF-alpha, IL-17, and IL-23 inflammatory pathways.",
+      "treatment_tiers": {
+        "mild_to_moderate": "Topical therapy is first-line. Ultra-high potency topical corticosteroids (e.g., Clobetasol propionate 0.05%) applied twice daily for 2-4 weeks. Use keratolytic agents (Salicylic acid 2-5%) to break down thick plaques and allow steroid penetration. Vitamin D analogs (Calcipotriene) used for maintenance.",
+        "severe_or_recalcitrant": "Affecting >10% Body Surface Area (BSA). Escalate to phototherapy (Narrowband UVB).",
+        "systemic_therapy": "Systemic biologic agents (e.g., Adalimumab, Secukinumab) targeting specific interleukins. Requires rheumatology/dermatology board approval."
+      }
+    },
+
+    "atopic_dermatitis_eczema_guidelines": {
+      "description": "A chronic, pruritic (itchy), inflammatory skin disease caused by epidermal barrier dysfunction and immune dysregulation. Presents as poorly defined, erythematous, weeping, or crusted patches. Often on flexural surfaces (antecubital and popliteal fossae).",
+      "treatment_tiers": {
+        "first_line_barrier_repair": "Liberal and frequent application of thick emollients (ointments/creams, not lotions) immediately after bathing to trap moisture. Avoid harsh soaps.",
+        "acute_flare_management": "Low to medium-potency topical corticosteroids (e.g., Hydrocortisone 2.5% or Triamcinolone 0.1%). Apply to active lesions only.",
+        "steroid_sparing_agents": "Topical Calcineurin Inhibitors (e.g., Tacrolimus ointment) for sensitive areas (face, eyelids, groin) where prolonged steroid use causes skin thinning."
+      }
+    },
+
+    "cutaneous_infections_guidelines": {
+      "description": "Bacterial and fungal invasions of the epidermis and dermis, requiring antimicrobial intervention rather than immunosuppression.",
+      "cellulitis_bacterial": {
+        "presentation": "Deep dermal and subcutaneous infection. Diffuse, spreading erythema, edema, warmth, and tenderness. Usually unilateral.",
+        "protocol": "Mark the borders of erythema with a pen to track progression. Prescribe systemic oral antibiotics covering Streptococcus and Staphylococcus (e.g., Cephalexin). If MRSA is suspected, use Doxycycline or Trimethoprim-Sulfamethoxazole."
+      },
+      "tinea_fungal": {
+        "presentation": "Dermatophyte infection. Annular (ring-shaped) erythematous plaques with a scaly advancing border and central clearing.",
+        "protocol": "Topical antifungals (e.g., Terbinafine 1% or Clotrimazole 1%) applied twice daily for 2-4 weeks, continuing for 1 week after clinical clearing."
+      }
+    },
+
+    "absolute_contraindications": [
+      "NEVER use systemic oral corticosteroids (like Prednisone) for routine plaque psoriasis. Tapering the steroid can trigger a life-threatening rebound of Generalized Pustular Psoriasis.",
+      "NEVER apply high or ultra-high potency topical steroids to the face, groin, or axillae. It will cause irreversible skin atrophy (thinning), striae, and telangiectasia.",
+      "NEVER apply a topical corticosteroid to an active fungal or bacterial infection (like Tinea or Cellulitis). It will suppress the local immune response and cause the infection to rapidly worsen (Tinea Incognito)."
+    ],
+
+    "emergency_triggers": {
+      "cv_condition": "Erythema Area > 15000px AND rapid expansion noted by user",
+      "action_plan": [
+        "Immediate referral to the Emergency Department or Urgent Care.",
+        "High risk of systemic sepsis, necrotizing fasciitis, or toxic shock.",
+        "Do not apply topical anti-itch creams, as this delays systemic antibiotic administration.",
+        "Instruct patient to monitor for fever, chills, and severe pain out of proportion to the visual appearance of the skin."
+      ]
+    }
+  }
+}

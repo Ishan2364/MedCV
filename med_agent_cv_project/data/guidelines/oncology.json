@@ -1,0 +1,81 @@
+{
+  "clinical_guidelines": {
+    "agent_target": "Oncology",
+    "clinical_focus": "Dermato-Oncology: Melanoma, BCC, SCC, and Pigmented Lesions",
+    
+    "cv_thresholds": {
+      "critical_circularity": 0.4,
+      "warning_circularity": 0.65,
+      "color_variance_high_risk_rgb": 50.0,
+      "area_high_risk_px": 8000
+    },
+
+    "clinical_overview": "Dermato-oncology focuses on the diagnosis, screening, and surgical management of skin cancers. The primary objective is to synthesize Computer Vision (CV) metrics with clinical morphology to prevent the misdiagnosis of malignant neoplasms as benign entities.",
+
+    "cv_metric_mapping": {
+      "high_risk": "Circularity < 0.4. Highly indicative of malignant, invasive growth (Melanoma, advanced SCC). Jagged, asymmetrical borders dictate immediate biopsy.",
+      "moderate_risk": "Circularity 0.4 - 0.65. Atypical/Dysplastic Nevus. Requires dermoscopic evaluation.",
+      "low_risk": "Circularity > 0.65. Likely benign (e.g., common nevus, seborrheic keratosis).",
+      "color_variegation": "High variance across RGB channels indicates multi-chromatic lesions (blue-white veils, dark brown/black networks) which are a hallmark of invasive melanoma."
+    },
+
+    "melanoma_guidelines": {
+      "description": "Melanoma is a highly aggressive neoplasm of melanocytes. Diagnosis follows the ABCDE criteria: Asymmetry, Border irregularity, Color variation, Diameter >6mm, Evolution.",
+      "subtypes": [
+        "Superficial Spreading: Most common (70%). Often presents as a growing macule with color variation.",
+        "Nodular: Aggressive, vertical growth phase from onset. Often blue/black/red nodule.",
+        "Lentigo Maligna: Common on sun-damaged skin of elderly patients.",
+        "Acral Lentiginous: Found on palms, soles, and subungual areas. Not UV-dependent."
+      ],
+      "surgical_margins_by_depth": [
+        "In situ: 0.5 - 1.0 cm margin.",
+        "Depth < 1.0 mm: 1.0 cm margin.",
+        "Depth 1.0 - 2.0 mm: 1.0 - 2.0 cm margin. Sentinel Lymph Node Biopsy (SLNB) recommended.",
+        "Depth > 2.0 mm: 2.0 cm margin. SLNB required."
+      ]
+    },
+
+    "basal_cell_carcinoma_guidelines": {
+      "description": "BCC is the most common skin cancer. Slow-growing, locally destructive, rarely metastasizes.",
+      "presentations": [
+        "Nodular: Pearly, translucent papule/nodule with visible blood vessels and rolled borders.",
+        "Superficial: Erythematous, slightly scaly plaque. Often mistaken for eczema.",
+        "Morpheaform: Scar-like, ill-defined, fibrotic plaque. Highest risk of subclinical spread."
+      ],
+      "treatment_protocol": {
+        "first_line": "Standard surgical excision with 4mm margins.",
+        "high_risk_areas": "Mohs Micrographic Surgery (MMS) is the gold standard for tissue sparing on face/ears.",
+        "non_surgical": "Topical 5-Fluorouracil (5-FU) 5% cream or Imiquimod 5% cream (for Superficial BCC only)."
+      }
+    },
+
+    "squamous_cell_carcinoma_guidelines": {
+      "description": "SCC arises from epidermal keratinocytes. Higher metastatic potential than BCC. Often preceded by Actinic Keratosis.",
+      "presentations": [
+        "Hyperkeratotic, scaly, crusty, or ulcerated nodule/plaque.",
+        "Firm to the touch, often tender.",
+        "May present as a cutaneous horn."
+      ],
+      "treatment_protocol": {
+        "low_risk": "Standard excision with 4-6mm margins.",
+        "high_risk": "Mohs Micrographic Surgery (MMS).",
+        "advanced": "Multi-disciplinary tumor board, adjuvant radiation, or immunotherapy (Cemiplimab)."
+      }
+    },
+
+    "absolute_contraindications": [
+      "NEVER prescribe topical corticosteroids for an undiagnosed pigmented lesion. It can mask the evolution of a malignancy and delay life-saving surgery.",
+      "NEVER recommend cryotherapy (liquid nitrogen) or laser removal for a suspected melanoma. This destroys the tissue, making Breslow depth staging impossible and leaving malignant cells behind."
+    ],
+
+    "emergency_triggers": {
+      "cv_condition": "Circularity < 0.4 AND Area > 8000px",
+      "action_plan": [
+        "Immediate surgical oncology consultation within 48 hours.",
+        "Recommend an excisional biopsy (punch biopsy if excisional is not anatomically feasible).",
+        "Advise the patient to avoid all UV exposure to the affected area.",
+        "Do not apply any over-the-counter ointments or bandages unless the lesion is actively bleeding."
+      ]
+    }
+  }
+}
